@@ -72,7 +72,7 @@ onMounted(loadSites)
 <template>
   <div class="flex flex-col gap-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="text-xl font-semibold text-surface-900">Sites</h1>
+      <h1 class="text-xl font-semibold text-ink">Sites</h1>
       <Button label="New Site" icon="pi pi-plus" @click="dialogVisible = true" />
     </div>
 
@@ -83,10 +83,10 @@ onMounted(loadSites)
       :value="sites"
       data-key="id"
       striped-rows
-      class="overflow-hidden rounded-lg border border-surface-200 [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap"
+      class="overflow-hidden rounded-lg border border-line [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap"
     >
       <Column field="name" header="Nama">
-        <template #body="{ data }"><span class="font-medium text-surface-900">{{ data.name }}</span></template>
+        <template #body="{ data }"><span class="font-medium text-ink">{{ data.name }}</span></template>
       </Column>
       <Column field="domain" header="Domain" />
       <Column header="API Key">
@@ -134,7 +134,7 @@ onMounted(loadSites)
       </Column>
       <template #empty>
         <div class="flex flex-col items-center gap-3 py-10 text-center">
-          <p class="text-sm text-surface-600">
+          <p class="text-sm text-ink-muted">
             Belum ada site. Daftarkan domain website untuk mendapatkan API key dan embed snippet.
           </p>
           <Button label="New Site" icon="pi pi-plus" size="small" @click="dialogVisible = true" />

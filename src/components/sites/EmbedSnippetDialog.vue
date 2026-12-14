@@ -55,16 +55,16 @@ function close(): void {
 <template>
   <Dialog v-model:visible="visible" modal header="Embed Snippet" class="mx-4 w-full max-w-xl">
     <div v-if="site" class="flex flex-col gap-5">
-      <p class="text-sm text-surface-600">
+      <p class="text-sm text-ink-muted">
         Tempel tag <code class="font-mono">&lt;script&gt;</code> ini sebelum
-        <code class="font-mono">&lt;/body&gt;</code> di website <strong class="text-surface-900">{{ site.domain }}</strong>.
+        <code class="font-mono">&lt;/body&gt;</code> di website <strong class="text-ink">{{ site.domain }}</strong>.
       </p>
 
-      <div class="flex flex-col divide-y divide-surface-200 rounded-lg border border-surface-200">
+      <div class="flex flex-col divide-y divide-line rounded-lg border border-line">
         <div class="flex items-center justify-between gap-4 p-3">
           <div>
-            <p id="opt-redirect-label" class="text-sm font-medium text-surface-800">Redirect ke /blocked</p>
-            <p id="opt-redirect-desc" class="text-sm text-surface-600">
+            <p id="opt-redirect-label" class="text-sm font-medium text-ink-soft">Redirect ke /blocked</p>
+            <p id="opt-redirect-desc" class="text-sm text-ink-muted">
               Visitor yang diblokir otomatis diarahkan ke halaman /blocked di website kamu.
             </p>
           </div>
@@ -78,8 +78,8 @@ function close(): void {
         <div class="flex flex-col gap-3 p-3">
           <div class="flex items-center justify-between gap-4">
             <div>
-              <p id="opt-geo-label" class="text-sm font-medium text-surface-800">Geolocation (HTML5)</p>
-              <p id="opt-geo-desc" class="text-sm text-surface-600">
+              <p id="opt-geo-label" class="text-sm font-medium text-ink-soft">Geolocation (HTML5)</p>
+              <p id="opt-geo-desc" class="text-sm text-ink-muted">
                 Aktifkan dialog izin lokasi untuk koordinat presisi (GPS-level).
               </p>
             </div>
@@ -87,7 +87,7 @@ function close(): void {
           </div>
 
           <div v-if="geoEnabled" class="flex flex-col gap-1">
-            <label for="geo-trigger" class="text-sm font-medium text-surface-700">
+            <label for="geo-trigger" class="text-sm font-medium text-ink-soft">
               Geo trigger selector (opsional)
             </label>
             <InputText
@@ -99,7 +99,7 @@ function close(): void {
               class="font-mono"
               fluid
             />
-            <small id="geo-trigger-hint" class="text-surface-600">
+            <small id="geo-trigger-hint" class="text-ink-muted">
               Isi CSS selector agar dialog izin lokasi baru muncul saat elemen tersebut diklik, bukan
               saat halaman load.
             </small>
@@ -109,11 +109,11 @@ function close(): void {
 
       <div class="flex flex-col gap-1">
         <div class="flex items-center justify-between">
-          <span id="embed-code-label" class="text-sm font-medium text-surface-700">Kode Embed</span>
+          <span id="embed-code-label" class="text-sm font-medium text-ink-soft">Kode Embed</span>
           <Button icon="pi pi-copy" label="Salin" text size="small" @click="copySnippet" />
         </div>
         <pre
-          class="max-h-72 overflow-auto rounded-md border border-surface-200 bg-surface-50 p-3 font-mono text-xs"
+          class="max-h-72 overflow-auto rounded-md border border-line bg-canvas p-3 font-mono text-xs"
           tabindex="0"
           aria-labelledby="embed-code-label"
           >{{ snippet }}</pre

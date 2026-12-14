@@ -83,20 +83,20 @@ onMounted(loadVisitors)
 <template>
   <div class="flex flex-col gap-4">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h1 class="text-xl font-semibold text-surface-900">Visitors</h1>
-      <p v-if="!loadError && total > 0" class="text-sm tabular-nums text-surface-600">
+      <h1 class="text-xl font-semibold text-ink">Visitors</h1>
+      <p v-if="!loadError && total > 0" class="text-sm tabular-nums text-ink-muted">
         {{ formatNumber(total) }} visitor
       </p>
     </div>
 
     <form
-      class="flex flex-wrap items-end gap-3 rounded-lg border border-surface-200 bg-white p-4"
+      class="flex flex-wrap items-end gap-3 rounded-lg border border-line bg-panel p-4"
       role="search"
       aria-label="Filter visitors"
       @submit.prevent="applyFilter"
     >
       <div class="flex w-full flex-col gap-1 sm:w-40">
-        <label for="filter-country" class="text-sm font-medium text-surface-700">Country</label>
+        <label for="filter-country" class="text-sm font-medium text-ink-soft">Country</label>
         <InputText
           id="filter-country"
           v-model="query.country"
@@ -106,7 +106,7 @@ onMounted(loadVisitors)
         />
       </div>
       <div class="flex w-full flex-col gap-1 sm:w-48">
-        <label for="filter-from" class="text-sm font-medium text-surface-700">From</label>
+        <label for="filter-from" class="text-sm font-medium text-ink-soft">From</label>
         <DatePicker
           v-model="query.from"
           input-id="filter-from"
@@ -117,7 +117,7 @@ onMounted(loadVisitors)
         />
       </div>
       <div class="flex w-full flex-col gap-1 sm:w-48">
-        <label for="filter-to" class="text-sm font-medium text-surface-700">To</label>
+        <label for="filter-to" class="text-sm font-medium text-ink-soft">To</label>
         <DatePicker
           v-model="query.to"
           input-id="filter-to"
@@ -156,7 +156,7 @@ onMounted(loadVisitors)
       :loading="loading"
       row-hover
       size="small"
-      class="cursor-pointer overflow-hidden rounded-lg border border-surface-200 [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap"
+      class="cursor-pointer overflow-hidden rounded-lg border border-line [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap"
       @page="onPage"
       @row-click="onRowClick"
     >
@@ -164,7 +164,7 @@ onMounted(loadVisitors)
         <template #body="{ data }">
           <router-link
             :to="{ name: 'visitor-detail', params: { fingerprintId: data.fingerprintId } }"
-            class="font-mono text-xs text-primary-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
+            class="font-mono text-xs text-link underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
             :aria-label="`Detail visitor ${data.fingerprintId.slice(0, 16)}`"
           >
             {{ data.fingerprintId.slice(0, 16) }}…
@@ -218,14 +218,14 @@ onMounted(loadVisitors)
         </template>
       </Column>
       <template #empty>
-        <div class="py-8 text-center text-sm text-surface-600">
+        <div class="py-8 text-center text-sm text-ink-muted">
           <template v-if="hasFilter">
             Tidak ada visitor yang cocok dengan filter ini.
             <Button label="Reset filter" link size="small" class="p-0!" @click="resetFilter" />
           </template>
           <template v-else>
             Belum ada visitor. Pasang embed snippet di menu
-            <router-link :to="{ name: 'sites' }" class="text-primary-700 underline underline-offset-2">Sites</router-link>
+            <router-link :to="{ name: 'sites' }" class="text-link underline underline-offset-2">Sites</router-link>
             untuk mulai merekam.
           </template>
         </div>

@@ -85,7 +85,7 @@ function close(): void {
       <Message v-if="formError" severity="error" :closable="false" role="alert">{{ formError }}</Message>
 
       <div class="flex flex-col gap-1">
-        <label for="site-name" class="text-sm font-medium text-surface-700">Nama</label>
+        <label for="site-name" class="text-sm font-medium text-ink-soft">Nama</label>
         <InputText
           id="site-name"
           v-model="name"
@@ -95,11 +95,11 @@ function close(): void {
           autofocus
           fluid
         />
-        <small v-if="errors.name" id="site-name-error" class="text-red-600">{{ errors.name }}</small>
+        <small v-if="errors.name" id="site-name-error" class="text-danger">{{ errors.name }}</small>
       </div>
 
       <div class="flex flex-col gap-1">
-        <label for="site-domain" class="text-sm font-medium text-surface-700">Domain</label>
+        <label for="site-domain" class="text-sm font-medium text-ink-soft">Domain</label>
         <InputText
           id="site-domain"
           v-model="domain"
@@ -111,8 +111,8 @@ function close(): void {
           spellcheck="false"
           fluid
         />
-        <small v-if="errors.domain" id="site-domain-hint" class="text-red-600">{{ errors.domain }}</small>
-        <small v-else id="site-domain-hint" class="text-surface-600">Hostname saja, tanpa https:// atau path.</small>
+        <small v-if="errors.domain" id="site-domain-hint" class="text-danger">{{ errors.domain }}</small>
+        <small v-else id="site-domain-hint" class="text-ink-muted">Hostname saja, tanpa https:// atau path.</small>
       </div>
 
       <div class="flex justify-end gap-2">
@@ -126,7 +126,7 @@ function close(): void {
         Site "{{ createdSite.name }}" berhasil dibuat. Simpan API key ini — dipakai untuk pasang
         SDK di website.
       </Message>
-      <div class="flex items-center gap-2 rounded-md border border-surface-200 bg-surface-50 p-3">
+      <div class="flex items-center gap-2 rounded-md border border-line bg-canvas p-3">
         <code class="flex-1 overflow-x-auto font-mono text-sm">{{ createdSite.apiKey }}</code>
         <Button
           icon="pi pi-copy"

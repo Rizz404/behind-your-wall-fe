@@ -20,8 +20,11 @@ import { extractErrorMessage } from '@/services/api'
 import type { AnalyticsOverview } from '@/types/api'
 import { formatNumber } from '@/utils/format'
 import LoadError from '@/components/common/LoadError.vue'
+import { useTheme } from '@/composables/useTheme'
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, LineElement, PointElement, Tooltip, Filler)
+
+const { isDark } = useTheme()
 
 const overview = ref<AnalyticsOverview | null>(null)
 const loading = ref(false)
@@ -44,10 +47,15 @@ function cssVar(name: string, fallback: string): string {
   return value || fallback
 }
 
-const primary = cssVar('--p-primary-500', '#10b981')
-const primarySoft = cssVar('--p-primary-100', '#d1fae5')
-const gridColor = cssVar('--p-surface-200', '#e2e8f0')
-const tickColor = cssVar('--p-surface-500', '#64748b')
+const palette = computed(() => {
+  const dark = isDark.value
+  return {
+    primary: cssVar(dark ? '--p-primary-400' : '--p-primary-500', '#10b981'),
+    primarySoft: cssVar(dark ? '--p-primary-900' : '--p-primary-100', '#d1fae5'),
+    grid: cssVar(dark ? '--p-surface-700' : '--p-surface-200', '#e2e8f0'),
+    tick: cssVar(dark ? '--p-surface-400' : '--p-surface-500', '#64748b'),
+  }
+})
 
 const totalLast30Days = computed(
   () => overview.value?.last30Days.reduce((sum, day) => sum + day.count, 0) ?? 0,
@@ -58,7 +66,7 @@ const topCountriesData = computed(() => ({
   datasets: [
     {
       label: 'Visitors',
-      backgroundColor: primary,
+      backgroundColor: palette.value.primary,
       borderRadius: 4,
       maxBarThickness: 40,
       data: overview.value?.topCountries.map((c) => c.count) ?? [],
@@ -71,8 +79,8 @@ const last30DaysData = computed(() => ({
   datasets: [
     {
       label: 'Visits',
-      borderColor: primary,
-      backgroundColor: primarySoft,
+      borderColor: palette.value.primary,
+      backgroundColor: palette.value.primarySoft,
       pointRadius: 0,
       pointHoverRadius: 4,
       tension: 0.3,
@@ -82,34 +90,43 @@ const last30DaysData = computed(() => ({
   ],
 }))
 
-const scales = {
-  x: { grid: { display: false }, ticks: { color: tickColor, maxRotation: 0, autoSkipPadding: 16 } },
-  y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor, precision: 0 } },
-}
+const scales = computed(() => ({
+  x: {
+    grid: { display: false },
+    border: { color: palette.value.grid },
+    ticks: { color: palette.value.tick, maxRotation: 0, autoSkipPadding: 16 },
+  },
+  y: {
+    beginAtZero: true,
+    border: { color: palette.value.grid },
+    grid: { color: palette.value.grid },
+    ticks: { color: palette.value.tick, precision: 0 },
+  },
+}))
 
-const lineOptions: ChartOptions<'line'> = {
+const lineOptions = computed<ChartOptions<'line'>>(() => ({
   responsive: true,
   maintainAspectRatio: false,
   locale: 'id-ID',
   interaction: { mode: 'index', intersect: false },
   plugins: { legend: { display: false } },
-  scales,
-}
+  scales: scales.value,
+}))
 
-const barOptions: ChartOptions<'bar'> = {
+const barOptions = computed<ChartOptions<'bar'>>(() => ({
   responsive: true,
   maintainAspectRatio: false,
   locale: 'id-ID',
   plugins: { legend: { display: false } },
-  scales,
-}
+  scales: scales.value,
+}))
 
 onMounted(load)
 </script>
 
 <template>
   <div class="flex flex-col gap-4">
-    <h1 class="text-xl font-semibold text-surface-900">Analytics Overview</h1>
+    <h1 class="text-xl font-semibold text-ink">Analytics Overview</h1>
 
     <div v-if="loading" class="flex flex-col gap-4" aria-busy="true" aria-label="Memuat analytics">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -122,23 +139,23 @@ onMounted(load)
 
     <template v-else-if="overview">
       <dl
-        class="grid grid-cols-1 divide-y divide-surface-200 rounded-lg border border-surface-200 bg-white sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+        class="grid grid-cols-1 divide-y divide-line rounded-lg border border-line bg-panel sm:grid-cols-3 sm:divide-x sm:divide-y-0"
       >
         <div class="p-5">
-          <dt class="text-sm text-surface-600">Total Visitors</dt>
-          <dd class="mt-1 text-3xl font-semibold tabular-nums text-surface-900">
+          <dt class="text-sm text-ink-muted">Total Visitors</dt>
+          <dd class="mt-1 text-3xl font-semibold tabular-nums text-ink">
             {{ formatNumber(overview.totalVisitors) }}
           </dd>
         </div>
         <div class="p-5">
-          <dt class="text-sm text-surface-600">Total Visits</dt>
-          <dd class="mt-1 text-3xl font-semibold tabular-nums text-surface-900">
+          <dt class="text-sm text-ink-muted">Total Visits</dt>
+          <dd class="mt-1 text-3xl font-semibold tabular-nums text-ink">
             {{ formatNumber(overview.totalVisits) }}
           </dd>
         </div>
         <div class="p-5">
-          <dt class="text-sm text-surface-600">Visits 30 hari terakhir</dt>
-          <dd class="mt-1 text-3xl font-semibold tabular-nums text-surface-900">
+          <dt class="text-sm text-ink-muted">Visits 30 hari terakhir</dt>
+          <dd class="mt-1 text-3xl font-semibold tabular-nums text-ink">
             {{ formatNumber(totalLast30Days) }}
           </dd>
         </div>
@@ -153,7 +170,7 @@ onMounted(load)
             :aria-label="`Grafik kunjungan 30 hari terakhir, total ${formatNumber(totalLast30Days)} visits`"
           />
         </div>
-        <p v-else class="py-8 text-center text-sm text-surface-600">
+        <p v-else class="py-8 text-center text-sm text-ink-muted">
           Belum ada kunjungan dalam 30 hari terakhir. Data akan muncul setelah snippet terpasang di
           website.
         </p>
@@ -168,7 +185,7 @@ onMounted(load)
             :aria-label="`Negara teratas: ${overview.topCountries.map((c) => `${c.country} ${c.count}`).join(', ')}`"
           />
         </div>
-        <p v-else class="py-8 text-center text-sm text-surface-600">
+        <p v-else class="py-8 text-center text-sm text-ink-muted">
           Belum ada data negara. Lokasi visitor tercatat otomatis saat mereka mengunjungi website.
         </p>
       </Panel>

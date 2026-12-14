@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import Button from 'primevue/button'
 import { navigation } from '@/config/navigation'
 import { useAuthStore } from '@/stores/auth.store'
+import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -26,10 +27,10 @@ function logout(): void {
 </script>
 
 <template>
-  <div class="flex h-dvh w-full overflow-hidden bg-surface-50" @keydown.esc="closeSidebar">
+  <div class="flex h-dvh w-full overflow-hidden bg-canvas" @keydown.esc="closeSidebar">
     <a
       href="#main-content"
-      class="sr-only z-50 rounded-md bg-white px-3 py-2 text-sm font-medium text-primary-700 shadow focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      class="sr-only z-50 rounded-md bg-panel px-3 py-2 text-sm font-medium text-link shadow focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
     >
       Lewati ke konten
     </a>
@@ -43,12 +44,12 @@ function logout(): void {
 
     <aside
       id="app-sidebar"
-      class="fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-surface-200 bg-white transition-[translate,visibility] duration-200 ease-out md:visible md:static md:z-auto md:w-60 md:translate-x-0"
+      class="fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-line bg-panel transition-[translate,visibility] duration-200 ease-out md:visible md:static md:z-auto md:w-60 md:translate-x-0"
       :class="sidebarOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'"
     >
-      <div class="flex h-14 items-center justify-between border-b border-surface-200 px-5">
-        <span class="flex items-center gap-2 text-base font-semibold text-surface-900">
-          <i class="pi pi-shield text-primary-600" aria-hidden="true" />
+      <div class="flex h-14 items-center justify-between border-b border-line px-5">
+        <span class="flex items-center gap-2 text-base font-semibold text-ink">
+          <i class="pi pi-shield text-primary" aria-hidden="true" />
           Behind Your Wall
         </span>
         <Button
@@ -71,8 +72,8 @@ function logout(): void {
           class="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
           :class="
             isActive(item.to, item.matchPrefix)
-              ? 'bg-primary-50 text-primary-700'
-              : 'text-surface-600 hover:bg-surface-100 hover:text-surface-900'
+              ? 'bg-highlight'
+              : 'text-ink-muted hover:bg-subtle hover:text-ink'
           "
           @click="closeSidebar"
         >
@@ -84,7 +85,7 @@ function logout(): void {
 
     <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
       <header
-        class="flex h-14 shrink-0 items-center gap-3 border-b border-surface-200 bg-white px-4 sm:px-6"
+        class="flex h-14 shrink-0 items-center gap-3 border-b border-line bg-panel px-4 sm:px-6"
       >
         <Button
           icon="pi pi-bars"
@@ -98,8 +99,9 @@ function logout(): void {
           @click="sidebarOpen = true"
         />
         <div class="flex-1" />
-        <span class="flex min-w-0 items-center gap-2 text-sm text-surface-600">
-          <i class="pi pi-user text-surface-400" aria-hidden="true" />
+        <ThemeToggle />
+        <span class="flex min-w-0 items-center gap-2 text-sm text-ink-muted">
+          <i class="pi pi-user text-ink-muted" aria-hidden="true" />
           <span class="truncate">{{ authStore.username }}</span>
         </span>
         <Button

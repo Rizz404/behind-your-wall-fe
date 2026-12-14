@@ -10,6 +10,7 @@ import Button from 'primevue/button'
 import Message from 'primevue/message'
 import { useAuthStore } from '@/stores/auth.store'
 import { extractErrorMessage } from '@/services/api'
+import ThemeToggle from '@/components/common/ThemeToggle.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -48,29 +49,32 @@ const onSubmit = handleSubmit(async (values) => {
 </script>
 
 <template>
-  <main class="flex min-h-dvh w-full items-center justify-center bg-surface-50 p-4">
+  <main class="relative flex min-h-dvh w-full items-center justify-center bg-canvas p-4">
+    <div class="absolute top-3 right-3">
+      <ThemeToggle />
+    </div>
     <form
-      class="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-surface-200 bg-white p-6 sm:p-8"
+      class="flex w-full max-w-sm flex-col gap-4 rounded-xl border border-line bg-panel p-6 sm:p-8"
       novalidate
       @submit="onSubmit"
     >
       <div class="mb-2 flex flex-col items-center gap-2 text-center">
         <span
-          class="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
+          class="flex size-10 items-center justify-center rounded-lg bg-highlight"
           aria-hidden="true"
         >
           <i class="pi pi-shield text-lg" />
         </span>
         <div>
-          <h1 class="text-xl font-semibold text-surface-900">Behind Your Wall</h1>
-          <p class="text-sm text-surface-600">Masuk ke dashboard admin</p>
+          <h1 class="text-xl font-semibold text-ink">Behind Your Wall</h1>
+          <p class="text-sm text-ink-muted">Masuk ke dashboard admin</p>
         </div>
       </div>
 
       <Message v-if="loginError" severity="error" :closable="false" role="alert">{{ loginError }}</Message>
 
       <div class="flex flex-col gap-1">
-        <label for="username" class="text-sm font-medium text-surface-700">Username</label>
+        <label for="username" class="text-sm font-medium text-ink-soft">Username</label>
         <InputText
           id="username"
           v-model="username"
@@ -81,11 +85,11 @@ const onSubmit = handleSubmit(async (values) => {
           autofocus
           fluid
         />
-        <small v-if="errors.username" id="username-error" class="text-red-600">{{ errors.username }}</small>
+        <small v-if="errors.username" id="username-error" class="text-danger">{{ errors.username }}</small>
       </div>
 
       <div class="flex flex-col gap-1">
-        <label for="password" class="text-sm font-medium text-surface-700">Password</label>
+        <label for="password" class="text-sm font-medium text-ink-soft">Password</label>
         <Password
           input-id="password"
           v-model="password"
@@ -97,7 +101,7 @@ const onSubmit = handleSubmit(async (values) => {
           fluid
           autocomplete="current-password"
         />
-        <small v-if="errors.password" id="password-error" class="text-red-600">{{ errors.password }}</small>
+        <small v-if="errors.password" id="password-error" class="text-danger">{{ errors.password }}</small>
       </div>
 
       <Button type="submit" label="Masuk" :loading="submitting" class="mt-2" />
