@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-14T05:00:00Z",
+  "title": "Design System: Behind Your Wall",
+  "extensions": {
+    "colorMeta": {
+      "sentinel-green": { "role": "primary", "displayName": "Sentinel Green", "canonical": "#10b981", "tonalRamp": ["#022c22", "#065f46", "#047857", "#059669", "#10b981", "#34d399", "#6ee7b7", "#d1fae5"] },
+      "sentinel-green-deep": { "role": "primary", "displayName": "Sentinel Green Deep", "canonical": "#047857" },
+      "sentinel-green-light": { "role": "primary", "displayName": "Sentinel Green Light", "canonical": "#6ee7b7" },
+      "sentinel-wash": { "role": "primary", "displayName": "Sentinel Wash", "canonical": "#ecfdf5" },
+      "alarm-red": { "role": "secondary", "displayName": "Alarm Red", "canonical": "#dc2626", "tonalRamp": ["#450a0a", "#7f1d1d", "#991b1b", "#b91c1c", "#dc2626", "#ef4444", "#f87171", "#fee2e2"] },
+      "alarm-red-light": { "role": "secondary", "displayName": "Alarm Red Light", "canonical": "#f87171" },
+      "canvas-slate": { "role": "neutral", "displayName": "Canvas Slate", "canonical": "#f8fafc", "tonalRamp": ["#020617", "#0f172a", "#334155", "#475569", "#64748b", "#cbd5e1", "#e2e8f0", "#f8fafc"] },
+      "panel-white": { "role": "neutral", "displayName": "Panel White", "canonical": "#ffffff" },
+      "subtle-slate": { "role": "neutral", "displayName": "Subtle Slate", "canonical": "#f1f5f9" },
+      "line-slate": { "role": "neutral", "displayName": "Line Slate", "canonical": "#e2e8f0" },
+      "ink-slate": { "role": "neutral", "displayName": "Ink Slate", "canonical": "#0f172a" },
+      "ink-soft-slate": { "role": "neutral", "displayName": "Ink Soft Slate", "canonical": "#334155" },
+      "ink-muted-slate": { "role": "neutral", "displayName": "Ink Muted Slate", "canonical": "#475569" },
+      "canvas-night": { "role": "neutral", "displayName": "Canvas Night", "canonical": "#09090b", "tonalRamp": ["#09090b", "#18181b", "#27272a", "#3f3f46", "#52525b", "#a1a1aa", "#e4e4e7", "#fafafa"] },
+      "panel-night": { "role": "neutral", "displayName": "Panel Night", "canonical": "#18181b" },
+      "subtle-night": { "role": "neutral", "displayName": "Subtle Night", "canonical": "#27272a" },
+      "line-night": { "role": "neutral", "displayName": "Line Night", "canonical": "#3f3f46" },
+      "ink-night": { "role": "neutral", "displayName": "Ink Night", "canonical": "#ffffff" },
+      "ink-muted-night": { "role": "neutral", "displayName": "Ink Muted Night", "canonical": "#a1a1aa" }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Judul halaman (h1), satu per layar." },
+      "metric": { "displayName": "Metric", "purpose": "Angka ringkasan di Analytics, digit tabular." },
+      "title": { "displayName": "Title", "purpose": "Judul Panel dan Dialog." },
+      "body": { "displayName": "Body", "purpose": "Isi tabel, deskripsi, empty state." },
+      "label": { "displayName": "Label", "purpose": "Label form dan judul opsi toggle." },
+      "data-mono": { "displayName": "Data Mono", "purpose": "IP, fingerprint, hash, API key, kode embed, JSON mentah." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "sidebar-slide", "value": "translate 200ms ease-out", "purpose": "Drawer sidebar mobile masuk dan keluar." },
+      { "name": "color-transition", "value": "color, background-color 150ms", "purpose": "Hover pada item navigasi." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Satu aksi utama per layar.",
+      "html": "<button class=\"ds-btn-primary\">Terapkan</button>",
+      "css": ".ds-btn-primary { background: #10b981; color: #fff; border: 1px solid #10b981; padding: 8px 12px; border-radius: 6px; font: 500 14px/1.43 ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background 150ms; } .ds-btn-primary:hover { background: #059669; border-color: #059669; } .ds-btn-primary:focus-visible { outline: 1px solid #10b981; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Aksi blokir atau destruktif.",
+      "html": "<button class=\"ds-btn-danger\">Block IP</button>",
+      "css": ".ds-btn-danger { background: #ef4444; color: #fff; border: 1px solid #ef4444; padding: 8px 12px; border-radius: 6px; font: 500 14px/1.43 ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background 150ms; } .ds-btn-danger:hover { background: #dc2626; border-color: #dc2626; } .ds-btn-danger:focus-visible { outline: 1px solid #ef4444; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Outlined Button",
+      "kind": "button",
+      "refersTo": "button-secondary-outlined",
+      "description": "Batal, Reset, Logout, Coba lagi.",
+      "html": "<button class=\"ds-btn-secondary\">Batal</button>",
+      "css": ".ds-btn-secondary { background: transparent; color: #64748b; border: 1px solid #e2e8f0; padding: 8px 12px; border-radius: 6px; font: 500 14px/1.43 ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background 150ms; } .ds-btn-secondary:hover { background: #f8fafc; } .ds-btn-secondary:focus-visible { outline: 1px solid #10b981; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Kolom form dengan label di atasnya.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">IP Address</span><input class=\"ds-input\" placeholder=\"203.0.113.7\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font: 400 14px/1.43 ui-sans-serif, system-ui, sans-serif; } .ds-field-label { font-weight: 500; color: #334155; } .ds-input { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px 12px; font: 400 12px/1.33 ui-monospace, Consolas, monospace; transition: border-color 150ms; } .ds-input:hover { border-color: #94a3b8; } .ds-input:focus-visible { outline: none; border-color: #10b981; }"
+    },
+    {
+      "name": "Sidebar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Navigasi utama; item aktif memakai Sentinel Wash.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-item ds-nav-active\" href=\"#\">Analytics</a><a class=\"ds-nav-item\" href=\"#\">Visitors</a><a class=\"ds-nav-item\" href=\"#\">Blocklist</a></nav>",
+      "css": ".ds-nav { display: flex; flex-direction: column; gap: 4px; width: 216px; padding: 16px 12px; background: #fff; border-right: 1px solid #e2e8f0; } .ds-nav-item { padding: 8px 12px; border-radius: 6px; font: 500 14px/1.43 ui-sans-serif, system-ui, sans-serif; color: #475569; text-decoration: none; transition: background 150ms, color 150ms; } .ds-nav-item:hover { background: #f1f5f9; color: #0f172a; } .ds-nav-item:focus-visible { outline: 2px solid #10b981; outline-offset: 2px; } .ds-nav-active { background: #ecfdf5; color: #047857; }"
+    },
+    {
+      "name": "Status Tag",
+      "kind": "chip",
+      "description": "Penanda status: Active, Diblokir, Permanent.",
+      "html": "<span class=\"ds-tag ds-tag-success\">Active</span> <span class=\"ds-tag ds-tag-danger\">Diblokir</span>",
+      "css": ".ds-tag { display: inline-flex; padding: 4px 8px; border-radius: 6px; font: 700 12px/1 ui-sans-serif, system-ui, sans-serif; } .ds-tag-success { background: #dcfce7; color: #15803d; } .ds-tag-danger { background: #fee2e2; color: #b91c1c; }"
+    },
+    {
+      "name": "Metric Strip",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Satu wadah dengan pemisah untuk angka ringkasan.",
+      "html": "<dl class=\"ds-metrics\"><div><dt>Total Visitors</dt><dd>12.840</dd></div><div><dt>Total Visits</dt><dd>48.213</dd></div></dl>",
+      "css": ".ds-metrics { display: grid; grid-template-columns: 1fr 1fr; margin: 0; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; font-family: ui-sans-serif, system-ui, sans-serif; } .ds-metrics > div { padding: 20px; } .ds-metrics > div + div { border-left: 1px solid #e2e8f0; } .ds-metrics dt { font-size: 14px; color: #475569; } .ds-metrics dd { margin: 4px 0 0; font-size: 30px; font-weight: 600; color: #0f172a; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Load Error",
+      "kind": "custom",
+      "description": "Ditampilkan saat data gagal dimuat, selalu dengan tombol Coba lagi.",
+      "html": "<div class=\"ds-error\" role=\"alert\"><div><p class=\"ds-error-title\">Data gagal dimuat</p><p class=\"ds-error-msg\">Network Error</p></div><button class=\"ds-error-btn\">Coba lagi</button></div>",
+      "css": ".ds-error { display: flex; align-items: center; gap: 12px; padding: 20px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; font: 400 14px/1.43 ui-sans-serif, system-ui, sans-serif; } .ds-error > div { flex: 1; } .ds-error p { margin: 0; } .ds-error-title { font-weight: 500; color: #991b1b; } .ds-error-msg { color: #b91c1c; } .ds-error-btn { background: transparent; color: #64748b; border: 1px solid #e2e8f0; padding: 6px 10px; border-radius: 6px; cursor: pointer; } .ds-error-btn:hover { background: #fff; } .ds-error-btn:focus-visible { outline: 1px solid #10b981; outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Watchtower",
+    "overview": "Behind Your Wall adalah menara pengawas yang tenang. Admin naik ke sana sesekali untuk melihat siapa yang datang, lalu turun lagi. Antarmukanya tidak berteriak: permukaannya netral, datanya padat, dan hampir semua elemen berwarna abu-abu slate. Warna muncul hanya saat ada artinya. Hijau menandai aksi utama, lokasi sekarang, dan status aktif. Merah menandai blokir dan aksi yang tidak bisa dibatalkan.\n\nSistem ini dibangun di atas PrimeVue preset Aura tanpa modifikasi, dan Tailwind dipakai untuk tata letak. Kepribadiannya datang dari ketepatan, bukan hiasan: angka memakai digit tabular, data teknis (IP, fingerprint, hash, kode embed) memakai monospace, dan setiap layar punya state loading, kosong, dan error yang lengkap. Mode terang dan gelap punya bobot yang sama. Pilihan awal mengikuti preferensi sistem, dan pilihan admin disimpan.",
+    "keyCharacteristics": [
+      "Netral lebih dulu: slate di mode terang, zinc di mode gelap.",
+      "Satu aksen (Sentinel Green) dan satu peringatan (Alarm Red), masing-masing dengan arti yang tetap.",
+      "Datar: kedalaman dibentuk dari border tipis dan perbedaan warna permukaan, bukan bayangan.",
+      "Padat data: tabel boleh lebar dan di-scroll ke samping, tetapi teks tidak pernah dibungkus per kata.",
+      "Data teknis selalu monospace; angka selalu tabular."
+    ],
+    "rules": [
+      { "name": "The Semantic Token Rule", "body": "Komponen tidak memakai angka skala secara langsung (`surface-600`, `bg-white`). Gunakan token tema: `bg-canvas`, `bg-panel`, `bg-subtle`, `border-line`, `text-ink`, `text-ink-soft`, `text-ink-muted`, `text-link`, `text-danger`, `bg-highlight`. Token ini didefinisikan di `src/style.css` dan otomatis berganti saat mode gelap aktif.", "section": "colors" },
+      { "name": "The Two Signals Rule", "body": "Hijau berarti \"lanjut atau aktif\", merah berarti \"blokir atau hancurkan\". Jangan pakai keduanya untuk dekorasi, dan jangan tambahkan warna aksen ketiga. Pengecualiannya hanya tag status bawaan Aura (info dan warn) di kolom Expires pada Blocklist.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Setiap angka yang bisa dibandingkan (metrik, jumlah visit, tanggal, jam) memakai `tabular-nums`. DataTable sudah otomatis memakainya.", "section": "typography" },
+      { "name": "The Border-Not-Shadow Rule", "body": "Panel, tabel, kartu metrik, dan kartu login memakai border 1px `line` tanpa bayangan. Jangan menggabungkan border dengan bayangan lembar lebar.", "section": "elevation" }
+    ],
+    "dos": [
+      "**Do** memakai token semantik (`bg-panel`, `text-ink-muted`, `border-line`) supaya mode gelap otomatis benar.",
+      "**Do** menyediakan state loading (Skeleton yang menyerupai bentuk konten), kosong, dan error (`LoadError`) di setiap layar yang memuat data.",
+      "**Do** memakai `formatNumber` dan `formatDateTime` dari `src/utils/format.ts` untuk semua angka dan tanggal.",
+      "**Do** meminta konfirmasi untuk aksi destruktif, dengan menyebut akibatnya (\"Visitor dari IP ini bisa mengakses website lagi\").",
+      "**Do** memakai monospace untuk IP, fingerprint, hash, API key, dan kode."
+    ],
+    "donts": [
+      "**Don't** memakai angka skala langsung (`text-surface-600`, `bg-white`, `text-red-600`) di komponen. Pengecualiannya hanya nuansa merah di `LoadError` yang sudah punya varian gelap sendiri.",
+      "**Don't** menambahkan bayangan ke panel, tabel, atau kartu.",
+      "**Don't** memakai hijau atau merah sebagai dekorasi, atau menambahkan warna aksen ketiga.",
+      "**Don't** membiarkan tabel membungkus teks per kata. Pakai `[&_td]:whitespace-nowrap [&_th]:whitespace-nowrap` dan biarkan tabel di-scroll ke samping.",
+      "**Don't** hanya menampilkan toast saat data gagal dimuat, karena halaman jadi kosong tanpa jalan keluar."
+    ]
+  }
+}

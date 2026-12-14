@@ -1,7 +1,47 @@
+@layer theme, base, primevue, components, utilities;
+
 @import 'tailwindcss';
 @import 'tailwindcss-primeui';
 
 @custom-variant dark (&:where(.app-dark, .app-dark *));
+
+@theme inline {
+  --color-canvas: var(--app-canvas);
+  --color-panel: var(--app-panel);
+  --color-subtle: var(--app-subtle);
+  --color-line: var(--app-line);
+  --color-ink: var(--app-ink);
+  --color-ink-soft: var(--app-ink-soft);
+  --color-ink-muted: var(--app-ink-muted);
+  --color-link: var(--app-link);
+  --color-danger: var(--app-danger);
+}
+
+:root {
+  color-scheme: light;
+  --app-canvas: var(--p-surface-50);
+  --app-panel: var(--p-surface-0);
+  --app-subtle: var(--p-surface-100);
+  --app-line: var(--p-surface-200);
+  --app-ink: var(--p-surface-900);
+  --app-ink-soft: var(--p-surface-700);
+  --app-ink-muted: var(--p-surface-600);
+  --app-link: var(--p-primary-700);
+  --app-danger: var(--p-red-600);
+}
+
+.app-dark {
+  color-scheme: dark;
+  --app-canvas: var(--p-surface-950);
+  --app-panel: var(--p-surface-900);
+  --app-subtle: var(--p-surface-800);
+  --app-line: var(--p-surface-700);
+  --app-ink: var(--p-surface-0);
+  --app-ink-soft: var(--p-surface-200);
+  --app-ink-muted: var(--p-surface-400);
+  --app-link: var(--p-primary-300);
+  --app-danger: var(--p-red-400);
+}
 
 html,
 body,
@@ -11,4 +51,20 @@ body,
 
 body {
   margin: 0;
+  background: var(--app-canvas);
+  color: var(--app-ink);
+}
+
+::selection {
+  background: var(--p-highlight-background);
+  color: var(--p-highlight-color);
+}
+
+.p-panel-content-wrapper {
+  min-width: 0;
+}
+
+.p-datatable,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
