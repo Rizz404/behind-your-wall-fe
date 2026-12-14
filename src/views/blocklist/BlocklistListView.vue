@@ -64,7 +64,7 @@ onMounted(load)
 <template>
   <div class="flex flex-col gap-4">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="text-xl font-semibold text-surface-900">Blocklist</h1>
+      <h1 class="text-xl font-semibold text-ink">Blocklist</h1>
       <Button label="Block IP" icon="pi pi-ban" severity="danger" @click="dialogVisible = true" />
     </div>
 
@@ -75,7 +75,7 @@ onMounted(load)
       :value="blockedIps"
       data-key="id"
       striped-rows
-      class="overflow-hidden rounded-lg border border-surface-200 [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap"
+      class="overflow-hidden rounded-lg border border-line [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap"
     >
       <Column field="ip" header="IP">
         <template #body="{ data }"><span class="font-mono text-sm">{{ data.ip }}</span></template>
@@ -121,8 +121,8 @@ onMounted(load)
         </template>
       </Column>
       <template #empty>
-        <p class="py-10 text-center text-sm text-surface-600">
-          Belum ada IP yang diblokir. Gunakan tombol Block IP untuk memblokir IP mencurigakan.
+        <p class="py-10 text-center text-sm text-ink-muted">
+          Belum ada IP yang diblokir. Gunakan tombol Block IP, atau blokir langsung dari halaman detail visitor.
         </p>
       </template>
     </DataTable>

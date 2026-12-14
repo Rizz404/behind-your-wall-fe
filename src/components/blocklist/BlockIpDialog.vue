@@ -10,6 +10,7 @@ import Textarea from 'primevue/textarea'
 import DatePicker from 'primevue/datepicker'
 import Button from 'primevue/button'
 import Message from 'primevue/message'
+import { useToast } from 'primevue/usetoast'
 import { createBlockedIp } from '@/services/blocklist.service'
 import { extractErrorMessage } from '@/services/api'
 import type { BlockedIp } from '@/types/api'
@@ -17,8 +18,11 @@ import type { BlockedIp } from '@/types/api'
 const IP_REGEX =
   /^(((\d{1,3}\.){3}\d{1,3})|([0-9a-fA-F:]+:[0-9a-fA-F:]*))$/
 
+const props = defineProps<{ initialIp?: string; initialReason?: string }>()
 const visible = defineModel<boolean>('visible', { required: true })
 const emit = defineEmits<{ created: [blockedIp: BlockedIp] }>()
+
+const toast = useToast()
 
 const schema = toTypedSchema(
   z.object({
@@ -44,7 +48,7 @@ watch(visible, (isVisible) => {
   if (isVisible) {
     minExpiry.value = new Date()
     formError.value = null
-    resetForm()
+    resetForm({ values: { ip: props.initialIp ?? '', reason: props.initialReason ?? '' } })
   }
 })
 
@@ -58,6 +62,7 @@ const onSubmit = handleSubmit(async (values) => {
       expiresAt: values.expiresAt ? dayjs(values.expiresAt).toISOString() : undefined,
     })
     emit('created', blockedIp)
+    toast.add({ severity: 'success', summary: `IP ${blockedIp.ip} diblokir`, life: 2000 })
     visible.value = false
   } catch (error) {
     formError.value = extractErrorMessage(error)
@@ -73,7 +78,7 @@ const onSubmit = handleSubmit(async (values) => {
       <Message v-if="formError" severity="error" :closable="false" role="alert">{{ formError }}</Message>
 
       <div class="flex flex-col gap-1">
-        <label for="block-ip" class="text-sm font-medium text-surface-700">IP Address</label>
+        <label for="block-ip" class="text-sm font-medium text-ink-soft">IP Address</label>
         <InputText
           id="block-ip"
           v-model="ip"
@@ -86,11 +91,11 @@ const onSubmit = handleSubmit(async (values) => {
           class="font-mono"
           fluid
         />
-        <small v-if="errors.ip" id="block-ip-error" class="text-red-600">{{ errors.ip }}</small>
+        <small v-if="errors.ip" id="block-ip-error" class="text-danger">{{ errors.ip }}</small>
       </div>
 
       <div class="flex flex-col gap-1">
-        <label for="block-reason" class="text-sm font-medium text-surface-700">Reason (opsional)</label>
+        <label for="block-reason" class="text-sm font-medium text-ink-soft">Reason (opsional)</label>
         <Textarea
           id="block-reason"
           v-model="reason"
@@ -101,11 +106,11 @@ const onSubmit = handleSubmit(async (values) => {
           auto-resize
           fluid
         />
-        <small v-if="errors.reason" id="block-reason-error" class="text-red-600">{{ errors.reason }}</small>
+        <small v-if="errors.reason" id="block-reason-error" class="text-danger">{{ errors.reason }}</small>
       </div>
 
       <div class="flex flex-col gap-1">
-        <label for="block-expires" class="text-sm font-medium text-surface-700">Expires At (opsional)</label>
+        <label for="block-expires" class="text-sm font-medium text-ink-soft">Expires At (opsional)</label>
         <DatePicker
           v-model="expiresAt"
           v-bind="expiresAtAttrs"
@@ -119,7 +124,7 @@ const onSubmit = handleSubmit(async (values) => {
           show-button-bar
           fluid
         />
-        <small id="block-expires-hint" class="text-surface-600">Kosongkan untuk block permanen.</small>
+        <small id="block-expires-hint" class="text-ink-muted">Kosongkan untuk block permanen.</small>
       </div>
 
       <div class="flex justify-end gap-2">
