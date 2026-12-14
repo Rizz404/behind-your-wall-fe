@@ -26,48 +26,63 @@ function logout(): void {
 </script>
 
 <template>
-  <div class="flex h-screen w-screen overflow-hidden bg-surface-50">
+  <div class="flex h-dvh w-full overflow-hidden bg-surface-50" @keydown.esc="closeSidebar">
+    <a
+      href="#main-content"
+      class="sr-only z-50 rounded-md bg-white px-3 py-2 text-sm font-medium text-primary-700 shadow focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+    >
+      Lewati ke konten
+    </a>
+
     <div
       v-if="sidebarOpen"
       class="fixed inset-0 z-30 bg-black/40 md:hidden"
+      aria-hidden="true"
       @click="closeSidebar"
     />
 
     <aside
-      class="fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 -translate-x-full flex-col border-r border-surface-200 bg-white transition-transform duration-200 md:static md:z-auto md:w-60 md:translate-x-0"
-      :class="{ 'translate-x-0': sidebarOpen }"
+      id="app-sidebar"
+      class="fixed inset-y-0 left-0 z-40 flex w-64 shrink-0 flex-col border-r border-surface-200 bg-white transition-[translate,visibility] duration-200 ease-out md:visible md:static md:z-auto md:w-60 md:translate-x-0"
+      :class="sidebarOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'"
     >
-      <div class="flex items-center justify-between px-5 py-5">
-        <span class="text-lg font-semibold text-surface-900">Behind Your Wall</span>
+      <div class="flex h-14 items-center justify-between border-b border-surface-200 px-5">
+        <span class="flex items-center gap-2 text-base font-semibold text-surface-900">
+          <i class="pi pi-shield text-primary-600" aria-hidden="true" />
+          Behind Your Wall
+        </span>
         <Button
           icon="pi pi-times"
           text
           rounded
           size="small"
+          severity="secondary"
+          aria-label="Tutup menu"
           class="md:hidden"
           @click="closeSidebar"
         />
       </div>
-      <nav class="flex flex-1 flex-col gap-1 px-3">
+      <nav aria-label="Navigasi utama" class="flex flex-1 flex-col gap-1 px-3 py-4">
         <router-link
           v-for="item in navigation"
           :key="item.to"
           :to="item.to"
-          class="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors"
+          :aria-current="isActive(item.to, item.matchPrefix) ? 'page' : undefined"
+          class="flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-500"
           :class="
             isActive(item.to, item.matchPrefix)
               ? 'bg-primary-50 text-primary-700'
-              : 'text-surface-600 hover:bg-surface-100'
+              : 'text-surface-600 hover:bg-surface-100 hover:text-surface-900'
           "
           @click="closeSidebar"
         >
-          <i :class="item.icon" />
+          <i :class="item.icon" aria-hidden="true" />
           {{ item.label }}
         </router-link>
       </nav>
     </aside>
 
-    <div class="flex flex-1 flex-col overflow-hidden">
+    <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
       <header
         class="flex h-14 shrink-0 items-center gap-3 border-b border-surface-200 bg-white px-4 sm:px-6"
       >
@@ -75,15 +90,31 @@ function logout(): void {
           icon="pi pi-bars"
           text
           rounded
+          severity="secondary"
+          aria-label="Buka menu"
+          aria-controls="app-sidebar"
+          :aria-expanded="sidebarOpen"
           class="md:hidden"
           @click="sidebarOpen = true"
         />
         <div class="flex-1" />
-        <span class="truncate text-sm text-surface-600">{{ authStore.username }}</span>
-        <Button label="Logout" icon="pi pi-sign-out" size="small" severity="secondary" outlined @click="logout" />
+        <span class="flex min-w-0 items-center gap-2 text-sm text-surface-600">
+          <i class="pi pi-user text-surface-400" aria-hidden="true" />
+          <span class="truncate">{{ authStore.username }}</span>
+        </span>
+        <Button
+          label="Logout"
+          icon="pi pi-sign-out"
+          size="small"
+          severity="secondary"
+          outlined
+          @click="logout"
+        />
       </header>
-      <main class="flex-1 overflow-auto p-4 sm:p-6">
-        <router-view />
+      <main id="main-content" tabindex="-1" class="flex-1 overflow-auto p-4 focus:outline-none sm:p-6">
+        <div class="mx-auto w-full max-w-7xl">
+          <router-view />
+        </div>
       </main>
     </div>
   </div>

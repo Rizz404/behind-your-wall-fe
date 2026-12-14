@@ -1,126 +1,163 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import dayjs from 'dayjs'
+import { onMounted, ref, watch } from 'vue'
 import Button from 'primevue/button'
 import Panel from 'primevue/panel'
 import Skeleton from 'primevue/skeleton'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
-import { useToast } from 'primevue/usetoast'
 import { getVisitorByFingerprintId } from '@/services/visitors.service'
 import { extractErrorMessage } from '@/services/api'
 import type { VisitorDetail } from '@/types/api'
+import { formatDateTime, formatNumber } from '@/utils/format'
+import LoadError from '@/components/common/LoadError.vue'
 
 const props = defineProps<{ fingerprintId: string }>()
 
-const router = useRouter()
-const toast = useToast()
-
 const visitor = ref<VisitorDetail | null>(null)
 const loading = ref(false)
+const loadError = ref<string | null>(null)
 
 async function load(): Promise<void> {
   loading.value = true
+  loadError.value = null
   try {
     visitor.value = await getVisitorByFingerprintId(props.fingerprintId)
   } catch (error) {
-    toast.add({ severity: 'error', summary: 'Gagal memuat visitor', detail: extractErrorMessage(error) })
+    loadError.value = extractErrorMessage(error)
   } finally {
     loading.value = false
   }
 }
 
 onMounted(load)
+watch(() => props.fingerprintId, load)
 </script>
 
 <template>
   <div class="flex flex-col gap-4">
-    <div class="flex items-center gap-3">
-      <Button icon="pi pi-arrow-left" text @click="router.push({ name: 'visitors' })" />
+    <div class="flex items-center gap-2">
+      <Button
+        as="router-link"
+        :to="{ name: 'visitors' }"
+        icon="pi pi-arrow-left"
+        text
+        rounded
+        severity="secondary"
+        aria-label="Kembali ke daftar visitors"
+      />
       <h1 class="text-xl font-semibold text-surface-900">Visitor Detail</h1>
     </div>
 
-    <Skeleton v-if="loading" height="24rem" />
+    <div v-if="loading" class="flex flex-col gap-4" aria-busy="true" aria-label="Memuat detail visitor">
+      <Skeleton height="10rem" />
+      <Skeleton height="16rem" />
+    </div>
+
+    <LoadError v-else-if="loadError" :message="loadError" @retry="load" />
 
     <template v-else-if="visitor">
       <Panel header="Info">
-        <dl class="grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:grid-cols-3">
-          <div>
-            <dt class="text-surface-500">Fingerprint ID</dt>
-            <dd class="font-mono break-all">{{ visitor.fingerprintId }}</dd>
+        <dl class="grid grid-cols-1 gap-x-6 gap-y-4 text-sm sm:grid-cols-2 lg:grid-cols-4">
+          <div class="sm:col-span-2 lg:col-span-4">
+            <dt class="text-surface-600">Fingerprint ID</dt>
+            <dd class="font-mono break-all text-surface-900">{{ visitor.fingerprintId }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">Visit Count</dt>
-            <dd>{{ visitor.visitCount }}</dd>
+            <dt class="text-surface-600">Visit Count</dt>
+            <dd class="tabular-nums text-surface-900">{{ formatNumber(visitor.visitCount) }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">Country / City</dt>
-            <dd>{{ [visitor.city, visitor.country].filter(Boolean).join(', ') || '—' }}</dd>
+            <dt class="text-surface-600">Country / City</dt>
+            <dd class="text-surface-900">{{ [visitor.city, visitor.country].filter(Boolean).join(', ') || '—' }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">ISP</dt>
-            <dd>{{ visitor.isp ?? '—' }}</dd>
+            <dt class="text-surface-600">ISP</dt>
+            <dd class="text-surface-900">{{ visitor.isp ?? '—' }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">Timezone</dt>
-            <dd>{{ visitor.timezone ?? '—' }}</dd>
+            <dt class="text-surface-600">Timezone</dt>
+            <dd class="text-surface-900">{{ visitor.timezone ?? '—' }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">TZ Country</dt>
-            <dd>{{ visitor.timezoneCountry ?? '—' }}</dd>
+            <dt class="text-surface-600">TZ Country</dt>
+            <dd class="text-surface-900">{{ visitor.timezoneCountry ?? '—' }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">First Seen</dt>
-            <dd>{{ dayjs(visitor.firstSeenAt).format('DD MMM YYYY HH:mm') }}</dd>
+            <dt class="text-surface-600">First Seen</dt>
+            <dd class="tabular-nums text-surface-900">{{ formatDateTime(visitor.firstSeenAt) }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">Last Seen</dt>
-            <dd>{{ dayjs(visitor.lastSeenAt).format('DD MMM YYYY HH:mm') }}</dd>
+            <dt class="text-surface-600">Last Seen</dt>
+            <dd class="tabular-nums text-surface-900">{{ formatDateTime(visitor.lastSeenAt) }}</dd>
           </div>
         </dl>
       </Panel>
 
       <Panel header="Fingerprint Components" toggleable :collapsed="true">
-        <dl v-if="visitor.fingerprintComponent" class="grid grid-cols-1 gap-3 text-sm md:grid-cols-3">
+        <dl v-if="visitor.fingerprintComponent" class="grid grid-cols-1 gap-4 text-sm md:grid-cols-3">
           <div>
-            <dt class="text-surface-500">Canvas Hash</dt>
+            <dt class="text-surface-600">Canvas Hash</dt>
             <dd class="font-mono break-all">{{ visitor.fingerprintComponent.canvasHash ?? '—' }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">WebGL Hash</dt>
+            <dt class="text-surface-600">WebGL Hash</dt>
             <dd class="font-mono break-all">{{ visitor.fingerprintComponent.webglHash ?? '—' }}</dd>
           </div>
           <div>
-            <dt class="text-surface-500">Audio Hash</dt>
+            <dt class="text-surface-600">Audio Hash</dt>
             <dd class="font-mono break-all">{{ visitor.fingerprintComponent.audioHash ?? '—' }}</dd>
           </div>
         </dl>
-        <pre
-          v-if="visitor.fingerprintComponent?.raw"
-          class="mt-3 max-h-64 overflow-auto rounded-md bg-surface-50 p-3 text-xs"
-          >{{ JSON.stringify(visitor.fingerprintComponent.raw, null, 2) }}</pre
-        >
-        <div v-if="visitor.fingerprintComponent?.uaChRaw" class="mt-3">
-          <p class="mb-1 text-sm text-surface-500">UA Client Hints (raw)</p>
-          <pre class="max-h-64 overflow-auto rounded-md bg-surface-50 p-3 text-xs"
+        <div v-if="visitor.fingerprintComponent?.raw" class="mt-4">
+          <p class="mb-1 text-sm text-surface-600">Components (raw)</p>
+          <pre
+            class="max-h-64 overflow-auto rounded-md border border-surface-200 bg-surface-50 p-3 text-xs"
+            tabindex="0"
+            >{{ JSON.stringify(visitor.fingerprintComponent.raw, null, 2) }}</pre
+          >
+        </div>
+        <div v-if="visitor.fingerprintComponent?.uaChRaw" class="mt-4">
+          <p class="mb-1 text-sm text-surface-600">UA Client Hints (raw)</p>
+          <pre
+            class="max-h-64 overflow-auto rounded-md border border-surface-200 bg-surface-50 p-3 text-xs"
+            tabindex="0"
             >{{ JSON.stringify(visitor.fingerprintComponent.uaChRaw, null, 2) }}</pre
           >
         </div>
-        <p v-if="!visitor.fingerprintComponent" class="text-sm text-surface-500">
+        <p v-if="!visitor.fingerprintComponent" class="text-sm text-surface-600">
           Tidak ada data fingerprint components.
         </p>
       </Panel>
 
       <Panel header="Visit Logs (50 terakhir)">
-        <DataTable :value="visitor.visitLogs" data-key="id" striped-rows size="small">
+        <DataTable
+          :value="visitor.visitLogs"
+          data-key="id"
+          striped-rows
+          size="small"
+          class="[&_td]:whitespace-nowrap [&_th]:whitespace-nowrap"
+        >
           <Column header="Time">
-            <template #body="{ data }">{{ dayjs(data.createdAt).format('DD MMM YYYY HH:mm') }}</template>
+            <template #body="{ data }">
+              <span class="whitespace-nowrap">{{ formatDateTime(data.createdAt) }}</span>
+            </template>
           </Column>
-          <Column field="ip" header="IP" />
-          <Column field="pageUrl" header="Page URL" />
+          <Column field="ip" header="IP">
+            <template #body="{ data }"><span class="font-mono text-xs">{{ data.ip }}</span></template>
+          </Column>
+          <Column field="pageUrl" header="Page URL">
+            <template #body="{ data }">
+              <span class="block max-w-[20rem] truncate" :title="data.pageUrl ?? undefined">
+                {{ data.pageUrl ?? '—' }}
+              </span>
+            </template>
+          </Column>
           <Column field="referrer" header="Referrer">
-            <template #body="{ data }">{{ data.referrer ?? '—' }}</template>
+            <template #body="{ data }">
+              <span class="block max-w-[14rem] truncate" :title="data.referrer ?? undefined">
+                {{ data.referrer ?? '—' }}
+              </span>
+            </template>
           </Column>
           <Column field="browser" header="Browser">
             <template #body="{ data }">{{ data.browser ?? '—' }}</template>
@@ -143,14 +180,16 @@ onMounted(load)
           </Column>
           <Column header="Geo">
             <template #body="{ data }">
-              <span v-if="data.geoLat != null && data.geoLon != null">
+              <span v-if="data.geoLat != null && data.geoLon != null" class="whitespace-nowrap">
                 {{ data.geoLat.toFixed(4) }}, {{ data.geoLon.toFixed(4) }}
-                <span v-if="data.geoAccuracy != null" class="text-surface-400">(±{{ data.geoAccuracy }}m)</span>
+                <span v-if="data.geoAccuracy != null" class="text-surface-600">(±{{ data.geoAccuracy }}m)</span>
               </span>
               <span v-else>—</span>
             </template>
           </Column>
-          <template #empty>Belum ada log kunjungan.</template>
+          <template #empty>
+            <p class="py-6 text-center text-sm text-surface-600">Belum ada log kunjungan.</p>
+          </template>
         </DataTable>
       </Panel>
     </template>

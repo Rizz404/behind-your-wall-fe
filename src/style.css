@@ -1,3 +1,5 @@
+@layer theme, base, primevue, components, utilities;
+
 @import 'tailwindcss';
 @import 'tailwindcss-primeui';
 
@@ -11,4 +13,14 @@ body,
 
 body {
   margin: 0;
+}
+
+::selection {
+  background: var(--p-primary-100);
+  color: var(--p-primary-900);
+}
+
+.p-datatable,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }

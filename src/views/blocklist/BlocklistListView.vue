@@ -11,21 +11,25 @@ import { useConfirm } from 'primevue/useconfirm'
 import { listBlockedIps, removeBlockedIp } from '@/services/blocklist.service'
 import { extractErrorMessage } from '@/services/api'
 import type { BlockedIp } from '@/types/api'
+import { formatDateTime } from '@/utils/format'
 import BlockIpDialog from '@/components/blocklist/BlockIpDialog.vue'
+import LoadError from '@/components/common/LoadError.vue'
 
 const toast = useToast()
 const confirm = useConfirm()
 
 const blockedIps = ref<BlockedIp[]>([])
 const loading = ref(false)
+const loadError = ref<string | null>(null)
 const dialogVisible = ref(false)
 
 async function load(): Promise<void> {
   loading.value = true
+  loadError.value = null
   try {
     blockedIps.value = await listBlockedIps()
   } catch (error) {
-    toast.add({ severity: 'error', summary: 'Gagal memuat blocklist', detail: extractErrorMessage(error) })
+    loadError.value = extractErrorMessage(error)
   } finally {
     loading.value = false
   }
@@ -37,8 +41,8 @@ function isExpired(blockedIp: BlockedIp): boolean {
 
 function confirmRemove(blockedIp: BlockedIp): void {
   confirm.require({
-    message: `Hapus blokir untuk IP "${blockedIp.ip}"?`,
-    header: 'Konfirmasi',
+    message: `Hapus blokir untuk IP "${blockedIp.ip}"? Visitor dari IP ini bisa mengakses website lagi.`,
+    header: 'Hapus blokir',
     icon: 'pi pi-exclamation-triangle',
     acceptProps: { severity: 'danger', label: 'Hapus' },
     rejectProps: { severity: 'secondary', outlined: true, label: 'Batal' },
@@ -59,16 +63,27 @@ onMounted(load)
 
 <template>
   <div class="flex flex-col gap-4">
-    <div class="flex items-center justify-between">
+    <div class="flex flex-wrap items-center justify-between gap-3">
       <h1 class="text-xl font-semibold text-surface-900">Blocklist</h1>
-      <Button label="Block IP" icon="pi pi-plus" severity="danger" @click="dialogVisible = true" />
+      <Button label="Block IP" icon="pi pi-ban" severity="danger" @click="dialogVisible = true" />
     </div>
 
-    <Skeleton v-if="loading" height="16rem" />
-    <DataTable v-else :value="blockedIps" data-key="id" striped-rows>
-      <Column field="ip" header="IP" />
+    <LoadError v-if="loadError" :message="loadError" @retry="load" />
+    <Skeleton v-else-if="loading" height="16rem" />
+    <DataTable
+      v-else
+      :value="blockedIps"
+      data-key="id"
+      striped-rows
+      class="overflow-hidden rounded-lg border border-surface-200 [&_td]:whitespace-nowrap [&_th]:whitespace-nowrap"
+    >
+      <Column field="ip" header="IP">
+        <template #body="{ data }"><span class="font-mono text-sm">{{ data.ip }}</span></template>
+      </Column>
       <Column field="reason" header="Reason">
-        <template #body="{ data }">{{ data.reason ?? '—' }}</template>
+        <template #body="{ data }">
+          <span class="block max-w-[20rem] truncate" :title="data.reason ?? undefined">{{ data.reason ?? '—' }}</span>
+        </template>
       </Column>
       <Column field="blockedBy" header="Blocked By">
         <template #body="{ data }">{{ data.blockedBy ?? '—' }}</template>
@@ -79,19 +94,37 @@ onMounted(load)
           <Tag
             v-else
             :severity="isExpired(data) ? 'secondary' : 'warn'"
-            :value="dayjs(data.expiresAt).format('DD MMM YYYY HH:mm')"
+            :value="isExpired(data) ? `Expired · ${formatDateTime(data.expiresAt)}` : formatDateTime(data.expiresAt)"
           />
         </template>
       </Column>
       <Column header="Dibuat">
-        <template #body="{ data }">{{ dayjs(data.createdAt).format('DD MMM YYYY HH:mm') }}</template>
-      </Column>
-      <Column header="">
         <template #body="{ data }">
-          <Button icon="pi pi-trash" severity="danger" text size="small" @click="confirmRemove(data)" />
+          <span class="whitespace-nowrap tabular-nums">{{ formatDateTime(data.createdAt) }}</span>
         </template>
       </Column>
-      <template #empty>Belum ada IP yang diblokir.</template>
+      <Column>
+        <template #header><span class="sr-only">Aksi</span></template>
+        <template #body="{ data }">
+          <div class="flex justify-end">
+            <Button
+              icon="pi pi-trash"
+              severity="danger"
+              text
+              rounded
+              size="small"
+              :aria-label="`Hapus blokir ${data.ip}`"
+              v-tooltip.left="'Hapus blokir'"
+              @click="confirmRemove(data)"
+            />
+          </div>
+        </template>
+      </Column>
+      <template #empty>
+        <p class="py-10 text-center text-sm text-surface-600">
+          Belum ada IP yang diblokir. Gunakan tombol Block IP untuk memblokir IP mencurigakan.
+        </p>
+      </template>
     </DataTable>
 
     <BlockIpDialog v-model:visible="dialogVisible" @created="load" />

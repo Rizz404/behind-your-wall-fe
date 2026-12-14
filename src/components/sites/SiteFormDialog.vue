@@ -11,6 +11,7 @@ import { useToast } from 'primevue/usetoast'
 import { createSite } from '@/services/sites.service'
 import { extractErrorMessage } from '@/services/api'
 import type { Site } from '@/types/api'
+import { copyToClipboard } from '@/utils/clipboard'
 import EmbedSnippetDialog from '@/components/sites/EmbedSnippetDialog.vue'
 
 const visible = defineModel<boolean>('visible', { required: true })
@@ -65,8 +66,7 @@ const onSubmit = handleSubmit(async (values) => {
 
 async function copyApiKey(): Promise<void> {
   if (!createdSite.value) return
-  await navigator.clipboard.writeText(createdSite.value.apiKey)
-  toast.add({ severity: 'success', summary: 'API key disalin', life: 2000 })
+  await copyToClipboard(toast, createdSite.value.apiKey, 'API key disalin')
 }
 
 function close(): void {
@@ -75,14 +75,27 @@ function close(): void {
 </script>
 
 <template>
-  <Dialog v-model:visible="visible" modal header="Site Baru" class="w-full max-w-md">
-    <div v-if="!createdSite" class="flex flex-col gap-4">
-      <Message v-if="formError" severity="error" :closable="false">{{ formError }}</Message>
+  <Dialog
+    v-model:visible="visible"
+    modal
+    :header="createdSite ? 'Site dibuat' : 'Site Baru'"
+    class="mx-4 w-full max-w-md"
+  >
+    <form v-if="!createdSite" class="flex flex-col gap-4" novalidate @submit.prevent="onSubmit">
+      <Message v-if="formError" severity="error" :closable="false" role="alert">{{ formError }}</Message>
 
       <div class="flex flex-col gap-1">
         <label for="site-name" class="text-sm font-medium text-surface-700">Nama</label>
-        <InputText id="site-name" v-model="name" v-bind="nameAttrs" :invalid="!!errors.name" fluid />
-        <small v-if="errors.name" class="text-red-500">{{ errors.name }}</small>
+        <InputText
+          id="site-name"
+          v-model="name"
+          v-bind="nameAttrs"
+          :invalid="!!errors.name"
+          :aria-describedby="errors.name ? 'site-name-error' : undefined"
+          autofocus
+          fluid
+        />
+        <small v-if="errors.name" id="site-name-error" class="text-red-600">{{ errors.name }}</small>
       </div>
 
       <div class="flex flex-col gap-1">
@@ -92,17 +105,21 @@ function close(): void {
           v-model="domain"
           v-bind="domainAttrs"
           :invalid="!!errors.domain"
+          aria-describedby="site-domain-hint"
           placeholder="example.com"
+          autocapitalize="off"
+          spellcheck="false"
           fluid
         />
-        <small v-if="errors.domain" class="text-red-500">{{ errors.domain }}</small>
+        <small v-if="errors.domain" id="site-domain-hint" class="text-red-600">{{ errors.domain }}</small>
+        <small v-else id="site-domain-hint" class="text-surface-600">Hostname saja, tanpa https:// atau path.</small>
       </div>
 
       <div class="flex justify-end gap-2">
-        <Button label="Batal" severity="secondary" outlined @click="close" />
-        <Button label="Buat" :loading="submitting" @click="onSubmit" />
+        <Button type="button" label="Batal" severity="secondary" outlined @click="close" />
+        <Button type="submit" label="Buat site" :loading="submitting" />
       </div>
-    </div>
+    </form>
 
     <div v-else class="flex flex-col gap-4">
       <Message severity="success" :closable="false">
@@ -110,8 +127,16 @@ function close(): void {
         SDK di website.
       </Message>
       <div class="flex items-center gap-2 rounded-md border border-surface-200 bg-surface-50 p-3">
-        <code class="flex-1 overflow-x-auto text-sm">{{ createdSite.apiKey }}</code>
-        <Button icon="pi pi-copy" text size="small" @click="copyApiKey" />
+        <code class="flex-1 overflow-x-auto font-mono text-sm">{{ createdSite.apiKey }}</code>
+        <Button
+          icon="pi pi-copy"
+          text
+          rounded
+          size="small"
+          severity="secondary"
+          aria-label="Salin API key"
+          @click="copyApiKey"
+        />
       </div>
       <div class="flex justify-end gap-2">
         <Button label="Lihat Embed Snippet" severity="secondary" outlined @click="snippetVisible = true" />
